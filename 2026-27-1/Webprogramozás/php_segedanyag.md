@@ -1,9 +1,14 @@
+mb_strlen() - ékezetes karakterekre is jó
+
 # PHP Segédanyag
 ## PHP fájl futtatása
 Terminálban a gyökérkönyvtárból: 
     ```php -S localhost:3000 ```
 Böngészőben:
     ```localhost:3000/mappa/fájl.php```
+
+## Egyetemi gépen!!!
+Módosítsd a C:/tools/php85/php.ini fájlt: vedd ki a ;-t a fileinfo és a pdo_sqlite kiegészítők sorának elejéről, hogy ezek a szükséges kiegészítők is engedélyezve legyenek!
 
 ## Operátorok
 - Szövegösszefűzés: ```alma . fa //almafa```
@@ -85,22 +90,6 @@ $evens = array_filter($numbers, function ($e) {
 - kulcs szerepel e a tömb kulcsai között: ```array_key_exists($kulcs, $tömb)  ```
 
 ## Alternatív szintaxis
-```
-<!-- Kiírás -->
-?php echo $valtozo ?>
-
-<!-- Elágazás -->
-<?php if (felt) { ?>
-    HTML sablon kód
-<?php } else { : ?>
-    HTML sablon kód
-<?php } ?>
-
-<!-- Ciklus -->
-<?php foreach($arr as $e) { ?>
-    HTML sablon kód
-<?php } ?>
-```
 
 ```
 <!-- Kiírás -->
@@ -128,6 +117,33 @@ $evens = array_filter($numbers, function ($e) {
 ```
 
 ## Validáció
+### Validáció példa
+```
+function validate(array $post, array &$data, array &$errors): bool
+{
+    $data['name'] = trim($post['name'] ?? '');
+    $data['email1'] = trim($post['email1'] ?? '');
+    $data['email2'] = trim($post['email2'] ?? '');
+    $errors = [];
+
+    if ($data['name'] === '') {
+        $errors['name'] = 'A név nem lehet üres!';
+    }
+    if ($data['email1'] === '') {
+        $errors['email1'] = 'Az első e-mail-cím kötelező!';
+    } elseif (filter_var($data['email1'], FILTER_VALIDATE_EMAIL) === false) {
+        $errors['email1'] = 'Az első e-mail-cím hibás!';
+    }
+    if ($data['email2'] !== '' && filter_var($data['email2'], FILTER_VALIDATE_EMAIL) === false) {
+        $errors['email2'] = 'A második e-mail-cím hibás!';
+    }
+    return $errors === [];
+}
+
+$data = ['name' => '', 'email1' => '', 'email2' => ''];
+$errors = [];
+```
+
 **filter_var(input, kulcsszó)**
 - ```filter_var($input['sugar'], FILTER_VALIDATE_FLOAT)```
 
